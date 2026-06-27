@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Finds | Thrift Hub{% endblock %}
+
+{% block content %}
+<section class="market-hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Curated local resale</p>
+        <h1>Buy and sell pre-loved finds that still have plenty of life left.</h1>
+        <p class="hero-text">
+            Browse everyday essentials, fashion, books, electronics, and home pieces from sellers in the community.
+        </p>
+        <div class="hero-actions">
+            <a href="{% url 'add_product' %}" class="btn-primary-solid">List an item</a>
+            <a href="#latest-finds" class="btn-quiet">Explore listings</a>
+        </div>
+    </div>
+
+    <div class="hero-showcase" aria-label="Featured thrift items">
+        {% for product in products|slice:":3" %}
+            <article class="mini-listing">
+                <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                <div>
+                    <strong>{{ product.title }}</strong>
+                    <span>Rs. {{ product.price }}</span>
+                </div>
+            </article>
+        {% empty %}
+            <article class="mini-listing empty-listing">
+                <div>
+                    <strong>Fresh listings coming soon</strong>
+                    <span>Start by adding your first product.</span>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="stats-strip" aria-label="Marketplace highlights">
+    <div>
+        <strong>{{ products|length }}</strong>
+        <span>Live listings</span>
+    </div>
+    <div>
+        <strong>4</strong>
+        <span>Main categories</span>
+    </div>
+    <div>
+        <strong>Local</strong>
+        <span>Seller community</span>
+    </div>
+</section>
+
+<section id="latest-finds" class="section-heading">
+    <div>
+        <p class="eyebrow">Latest finds</p>
+        <h2>Shop current listings</h2>
+    </div>
+    <a href="{% url 'add_product' %}" class="btn-secondary-outline">Add Product</a>
+</section>
+
+<div class="product-grid">
+    {% for product in products %}
+        <article class="product-card">
+            <a href="{% url 'product_detail' product.id %}" class="product-image-link">
+                <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                <span class="category-badge">{{ product.category }}</span>
+            </a>
+            <div class="product-card-body">
+                <div class="seller-row">
+                    <span class="avatar">{{ product.seller.username|first|upper }}</span>
+                    <span>Listed by {{ product.seller.username }}</span>
+                </div>
+                <h3>
+                    <a href="{% url 'product_detail' product.id %}">{{ product.title }}</a>
+                </h3>
+                <p>{{ product.description|truncatechars:95 }}</p>
+                <div class="product-footer">
+                    <strong>Rs. {{ product.price }}</strong>
+                    <a href="{% url 'product_detail' product.id %}" class="text-link">View</a>
+                </div>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <h3>No products available yet</h3>
+            <p>Be the first seller to list a thrift find for the community.</p>
+            <a href="{% url 'add_product' %}" class="btn-primary-solid">Add first product</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

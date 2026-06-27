@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}My Products | Thrift Hub{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+    <div>
+        <p class="eyebrow">Seller shelf</p>
+        <h1>My Products</h1>
+    </div>
+    <a href="{% url 'add_product' %}" class="btn-primary-solid">Add Product</a>
+</section>
+
+<div class="product-grid">
+    {% for product in products %}
+        <article class="product-card">
+            <a href="{% url 'product_detail' product.id %}" class="product-image-link">
+                <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                <span class="category-badge">{{ product.category }}</span>
+            </a>
+            <div class="product-card-body">
+                <h3>
+                    <a href="{% url 'product_detail' product.id %}">{{ product.title }}</a>
+                </h3>
+                <p>{{ product.description|truncatechars:90 }}</p>
+                <div class="product-footer">
+                    <strong>Rs. {{ product.price }}</strong>
+                    <span class="status-chip">Live</span>
+                </div>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <h3>Your shelf is empty</h3>
+            <p>Add a clear photo, fair price, and helpful description to start selling.</p>
+            <a href="{% url 'add_product' %}" class="btn-primary-solid">List an item</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

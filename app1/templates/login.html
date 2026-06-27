@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | Thrift Hub{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+    <div class="form-card auth-card">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Login</h1>
+        <form method="POST" class="styled-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn-primary-solid wide">Login</button>
+        </form>
+        <p class="form-note">New here? <a href="{% url 'register' %}">Create an account</a></p>
+    </div>
+</section>
+{% endblock %}

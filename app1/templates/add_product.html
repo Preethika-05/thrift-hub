@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Sell Item | Thrift Hub{% endblock %}
+
+{% block content %}
+<section class="form-layout">
+    <div class="form-card">
+        <p class="eyebrow">Create listing</p>
+        <h1>Add Product</h1>
+        <form method="POST" enctype="multipart/form-data" class="styled-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary-solid wide">Publish listing</button>
+        </form>
+    </div>
+
+    <aside class="seller-guide">
+        <h2>Make it feel real</h2>
+        <p>Listings with clear photos, honest condition notes, and simple pricing get more attention.</p>
+        <ul>
+            <li>Use natural light for the product photo.</li>
+            <li>Mention size, condition, and any marks.</li>
+            <li>Choose a category shoppers can scan quickly.</li>
+        </ul>
+    </aside>
+</section>
+{% endblock %}

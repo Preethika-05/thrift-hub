@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Cart | Thrift Hub{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+    <div>
+        <p class="eyebrow">Saved picks</p>
+        <h1>Your Cart</h1>
+    </div>
+    <a href="{% url 'home' %}" class="btn-secondary-outline">Keep browsing</a>
+</section>
+
+{% if products %}
+    <section class="cart-layout">
+        <div class="cart-list">
+            {% for product in products %}
+                <article class="cart-item">
+                    <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                    <div>
+                        <span class="category-badge in-flow">{{ product.category }}</span>
+                        <h2>
+                            <a href="{% url 'product_detail' product.id %}">{{ product.title }}</a>
+                        </h2>
+                        <p>Seller: {{ product.seller.username }}</p>
+                    </div>
+                    <strong>Rs. {{ product.price }}</strong>
+                </article>
+            {% endfor %}
+        </div>
+
+        <aside class="summary-card">
+            <h2>Next step</h2>
+            <p>Contact sellers directly and confirm item condition before paying.</p>
+            <a href="{% url 'home' %}" class="btn-primary-solid wide">Find more items</a>
+        </aside>
+    </section>
+{% else %}
+    <div class="empty-state">
+        <h3>Your cart is empty</h3>
+        <p>Save items you like while browsing the marketplace.</p>
+        <a href="{% url 'home' %}" class="btn-primary-solid">Browse listings</a>
+    </div>
+{% endif %}
+{% endblock %}

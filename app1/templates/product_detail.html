@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.title }} | Thrift Hub{% endblock %}
+
+{% block content %}
+<section class="detail-layout">
+    <div class="detail-media">
+        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+    </div>
+
+    <aside class="detail-panel">
+        <span class="category-badge in-flow">{{ product.category }}</span>
+        <h1>{{ product.title }}</h1>
+        <div class="seller-row large">
+            <span class="avatar">{{ product.seller.username|first|upper }}</span>
+            <div>
+                <strong>{{ product.seller.username }}</strong>
+                <span>Verified community seller</span>
+            </div>
+        </div>
+
+        <div class="price-card">
+            <span>Asking price</span>
+            <strong>Rs. {{ product.price }}</strong>
+        </div>
+
+        <div class="detail-copy">
+            <h2>Description</h2>
+            <p>{{ product.description }}</p>
+        </div>
+
+        <div class="trust-list">
+            <span>Photo-based listing</span>
+            <span>Meet locally before payment</span>
+            <span>Ask seller for condition details</span>
+        </div>
+
+        <a href="{% url 'add_to_cart' product.id %}" class="btn-primary-solid wide">Add To Cart</a>
+    </aside>
+</section>
+{% endblock %}
